@@ -1,60 +1,58 @@
-# PlanejaApp
-
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.0.
-
-## Development server
-
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
 # planeja-app
+
+Front-end em **Angular** do Planeja, um projeto de estudo para cadastro de cartões. Usa a API [planeja-api](https://github.com/giduol/planeja-api), feita em Spring Boot.
+
+![Tela de cadastro de cartão, com os campos nome e bandeira](docs/imagens/cadastro-cartao.jpg)
+
+## O que já funciona
+
+- Cadastro de cartão, com nome e bandeira (Visa, Mastercard, American Express, Diners e Elo).
+- Envio dos dados para a API, que valida e grava no banco.
+
+## Tecnologias
+
+Angular 21 (componentes standalone e formulários reativos), TypeScript, RxJS, SCSS e Vitest.
+
+## Como rodar
+
+Pré-requisitos:
+
+- Node.js 22.12 ou superior (versão LTS) e npm
+- A [planeja-api](https://github.com/giduol/planeja-api) rodando em `http://localhost:8080`
+
+```bash
+npm ci
+npm start
+```
+
+Acesse **`http://localhost:4200/paginas/cadastro-cartoes`**. O endereço raiz ainda não tem página.
+
+Use a porta 4200: é a única origem que a API libera no CORS. O endereço da API fica em `src/app/cartoes/cartao-service.ts`.
+
+## Comandos
+
+| Comando | O que faz |
+|---|---|
+| `npm start` | Sobe o front em `http://localhost:4200` |
+| `npm run build` | Gera o build de produção em `dist/` |
+| `npm test` | Roda os testes unitários com Vitest |
+
+## Estrutura
+
+```
+src/app/
+├── template/          menu lateral e área de conteúdo
+├── cartoes/
+│   ├── cadastro-cartao/   tela de cadastro
+│   ├── cartao-service.ts  chamadas à API
+│   └── dados-cartao.ts    modelos de dados
+└── app.routes.ts      rotas
+template/              protótipo das telas em HTML e CSS
+```
+
+## Limitações conhecidas
+
+- O resultado do cadastro, com sucesso ou erro, aparece só no console do navegador.
+- O botão **Cancelar** ainda não tem ação.
+- Não há tela para consultar ou editar cartões, embora a API já ofereça essas operações.
+- Um dos dois testes unitários falha: é o teste padrão do Angular, que procura um título que não existe mais.
